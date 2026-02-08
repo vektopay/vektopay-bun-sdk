@@ -1,6 +1,6 @@
 # @vektopay/bun-sdk
 
-Bun SDK for Vektopay API (server-side). Supports transactions (checkout), charges, checkout sessions, and charge status polling.
+Bun SDK for Vektopay API (server-side). Supports payments, checkout sessions, and payment status polling.
 
 ## Install
 
@@ -19,10 +19,10 @@ const sdk = new VektopaySDK({
 });
 ```
 
-## Create Transaction (API Checkout)
+## Create Payment (Recommended)
 
 ```ts
-const transaction = await sdk.createTransaction({
+const payment = await sdk.createPayment({
   customerId: "cust_123",
   items: [{ priceId: "price_basic", quantity: 1 }],
   couponCode: "OFF10",
@@ -104,10 +104,10 @@ const session = await sdk.createCheckoutSession({
 });
 ```
 
-## Poll Charge Status
+## Poll Payment Status
 
 ```ts
-const status = await sdk.pollChargeStatus(charge.id, {
+const status = await sdk.pollPaymentStatus(payment.paymentId, {
   intervalMs: 3000,
   timeoutMs: 120_000,
 });
